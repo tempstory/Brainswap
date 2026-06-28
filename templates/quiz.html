@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz - Brainswap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+   <style>
+ 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+    padding: 8px;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, rgba(123, 92, 255, 0.35), rgba(0, 255, 255, 0.18));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0px 0px 18px rgba(123, 92, 255, 0.5);
+    backdrop-filter: blur(10px);
+}
+.logo-img:hover {
+    transform: scale(1.07);
+    transition: 0.3s;
+    box-shadow: 0px 0px 25px rgba(0, 255, 255, 0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+     <nav class="navbar">
+
+
+     <div class="logo">
+    <img src="/static/images/logo.png" alt="Brainswap Logo" class="logo-img">
+    <span class="logo-text">Brainswap</span>
+</div>
+
+    <!-- <div class="nav-right">
+        <span class="username">{{ session["user"] }}</span>
+        <div class="avatar">
+            {{ session["user"][0] | upper }}
+        </div> -->
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+    <!-- QUIZ CONTENT -->
+    <div class="quiz-container">
+        <div class="quiz-card">
+
+            <h2>Quiz Time 🚀</h2>
+
+
+             <div class="progress-wrapper" data-total="{{ questions|length }}">
+    <div class="progress-text">
+        Progress: <span id="progress-percent">0</span>%
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+</div>
+
+
+            <form action="/submit" method="POST">
+                
+
+    <!-- 🔥 ADD THESE 3 HIDDEN FIELDS -->
+    <input type="hidden" name="subject" value="{{ subject }}">
+    <input type="hidden" name="topic" value="{{ topic }}">
+    <input type="hidden" name="difficulty" value="{{ difficulty }}">
+
+                {% for q in questions %}
+                    {% set question_index = loop.index0 %}
+
+                    <div class="question">
+                        <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+
+                        <div class="options">
+                                {% for option in q.options %}
+                                  <label class="option-card">
+                                        <input type="radio"
+                                      name="q{{ question_index }}"
+                                        value="{{ option }}"
+                                        required>
+                                        <span>{{ option }}</span>
+                                        </label>
+                                    {% endfor %}
+                            </div>
+
+                        <input type="hidden"
+                               name="correct{{ question_index }}"
+                               value="{{ q.answer }}">
+                    </div>
+                {% endfor %}
+
+
+                <button type="submit" class="submit-btn">Submit Quiz</button>
+
+            </form>
+            
+
+        </div>
+    </div>
+
+   <script>
+    const totalQuestions = parseInt(
+        document.querySelector(".progress-wrapper").dataset.total
+    );
+
+    const radios = document.querySelectorAll('input[type="radio"]');
+    const progressFill = document.getElementById("progress-fill");
+    const progressPercent = document.getElementById("progress-percent");
+
+    radios.forEach(radio => {
+        radio.addEventListener("change", () => {
+            const answered = new Set();
+
+            radios.forEach(r => {
+                if (r.checked) {
+                    answered.add(r.name);
+                }
+            });
+
+            const percent = Math.round((answered.size / totalQuestions) * 100);
+
+            progressFill.style.width = percent + "%";
+            progressPercent.textContent = percent;
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+       <style> 
+
+            
+    body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #1e1b4b, #312e81, #4e4585, #3730a3);
+    background-size: 400% 400%;
+    animation: gradientMove 5s ease infinite;
+    color: white;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+@keyframes floatCard {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+.card {
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(108, 99, 255, 0.15);
+    border-radius: 50%;
+    top: 10%;
+    left: 5%;
+    animation: floatBg 6s ease-in-out infinite;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(90, 82, 224, 0.15);
+    border-radius: 50%;
+    bottom: 10%;
+    right: 5%;
+    animation: floatBg 8s ease-in-out infinite;
+}
+
+@keyframes floatBg {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-25px); }
+    100% { transform: translateY(0px); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+.welcome h1 {
+    animation: floatText 5s ease-in-out infinite;
+}
+
+@keyframes floatText {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+.quiz-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    transition: 0.3s ease;
+}
+
+.quiz-card:hover {
+    transform: translateY(-8px);
+}
+.performance-card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(0,255,170,0.3);
+    transition: 0.3s;
+}
+
+.performance-card:hover {
+    box-shadow: 0 0 40px rgba(0,255,170,0.6);
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+    animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+    100% { transform: translateY(0px); }
+}
+
+
+/* new */
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: 2px solid #ddd;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    background: rgba(255, 255, 255, 0.8);
+
+    transition: 0.3s ease;
+    font-family: "Poppins", Arial, sans-serif;
+
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/*  for PDF option  */
+/* PDF Upload */
+.pdf-upload-box {
+    width: 100%;
+    padding: 20px;
+    border-radius: 16px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    text-align: center;
+    transition: 0.3s;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+}
+
+.pdf-upload-box:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pdf-upload-box input[type="file"] {
+    display: none;
+}
+
+.pdf-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(37, 117, 252, 0.35);
+    border: none;
+}
+
+.pdf-upload-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(37, 117, 252, 0.5);
+}
+
+.pdf-icon {
+    font-size: 16px;
+}
+
+.pdf-file-name {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
+}
+
+.pdf-file-name.selected {
+    color: #00ffaa;
+    font-weight: 600;
+}
+
+.pdf-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.pdf-hint {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 6px;
+}
+
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+    padding: 8px;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, rgba(123, 92, 255, 0.35), rgba(0, 255, 255, 0.18));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0px 0px 18px rgba(123, 92, 255, 0.5);
+    backdrop-filter: blur(10px);
+}
+.logo-img:hover {
+    transform: scale(1.07);
+    transition: 0.3s;
+    box-shadow: 0px 0px 25px rgba(0, 255, 255, 0.5);
+}
+
+
+       </style>
+
+    <body>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+    <img src="/static/images/logo.png" alt="Brainswap Logo" class="logo-img">
+    <span class="logo-text">Brainswap</span>
+</div>
+<!-- <div class="logo">Brainswap</div> -->
+<!--  -->
+
+
+
+<div class="nav-profile">
+    <a href="/profile" class="profile-btn">
+        {{ session["user"] }}
+    </a>
+
+    <!-- <div class="avatar">
+        {{ session["user"][0] | upper }}
+    </div> -->
+
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>        
+
+
+    </nav>
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-container">
+
+        <!-- LEFT SIDE -->
+        <div class="dashboard-left">
+            <h1>Welcome, {{ session["user"] }} 👋</h1>
+            <p>
+                Create smart quizzes, track your progress and improve daily.
+                Your AI-powered study assistant is ready.
+            </p>
+        </div>
+
+        
+        <div class="avg-card">
+    <h3>Your Average Performance</h3>
+    <p>{{ avg_score }}%</p>
+</div>
+
+        <!-- RIGHT SIDE -->
+        <div class="dashboard-right">
+
+            <!-- QUIZ CARD -->
+            <div class="card">
+                <h3>Create Your Quiz</h3>
+
+                <form method="POST" action="/generate" enctype="multipart/form-data">
+
+
+
+                    <label>Subject</label>
+                    <select name="subject" id="subject-select">
+                        {% for subject in subjects %}
+    <option value="{{ subject['id'] }}">{{ subject['name'] }}</option>
+{% endfor %}/option>
+                    </select>
+
+                    <label>Topic</label>
+                    <select name="topic" id="topic-select">
+                        <option value="">Select Topic</option>
+                    </select>
+                    
+
+                    
+
+                    <div class="or-divider">OR</div>
+
+                    <label>Custom Topic</label>
+                    <!-- <input type="text" name="custom_topic" placeholder="Enter your own topic"> --> <br>
+                    <textarea name="notes" placeholder="Paste your notes " rows="5"></textarea> <br>
+
+<label class="pdf-label">📄 Upload PDF</label>
+
+<div class="pdf-upload-box" id="pdfDropBox">
+    <input type="file" name="pdf_file" id="pdf_file" accept=".pdf">
+
+    <label for="pdf_file" class="pdf-upload-btn">
+        <span class="pdf-icon">📄</span> Choose PDF File
+    </label>
+
+    <p class="pdf-file-name" id="pdfFileName">No file selected</p>
+    <p class="pdf-hint">Supports PDF up to 16MB</p>
+</div>
+                    <label>Difficulty</label>
+                    <select name="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+
+                    
+                    <!-- new  -->
+
+                    
+                <!--  new  -->
+<label>Number of Questions</label>
+<select name="num_questions" required>
+    <option value="5">5 Questions</option>
+    <option value="10">10 Questions</option>
+    <option value="15">15 Questions</option>
+    <option value="20">20 Questions</option>
+</select>
+
+
+
+                    
+
+                    <button type="submit" class="generate-btn">
+                        Generate Quiz
+                    </button>
+                </form>
+            </div>
+
+            <!-- HISTORY CARD
+            <div class="card history-card">
+
+                <h3>📊 Quiz History</h3>
+
+                <div class="chart-container">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+
+                <div id="chart-data"
+                     data-scores='{{ percentages | safe }}'
+                     data-labels='{{ dates | safe }}'>
+                </div>
+
+                {% if history %}
+                <table class="history-table">
+                    <tr>
+                        <th>Subject</th>
+                        <th>Topic</th>
+                        <th>Difficulty</th>
+                        <th>Score</th>
+                        <th>%</th>
+                    </tr>
+
+                    {% for row in history %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }} / {{ row[4] }}</td>
+                        <td>{{ row[5] }}%</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                {% else %}
+                <p>No quiz attempts yet.</p>
+                {% endif %}
+
+                <div class="average-box">
+                    🏆 Average Score: {{ avg_percentage }}%
+                </div>
+
+                <form action="/delete_history" method="POST"
+                      onsubmit="return confirm('Delete all history?');">
+                    <button type="submit" class="delete-btn">
+                        🗑 Delete All History
+                    </button>
+                </form>
+
+            </div> -->
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Chart Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartDataElement = document.getElementById("chart-data");
+    const scores = JSON.parse(chartDataElement.dataset.scores);
+    const labels = JSON.parse(chartDataElement.dataset.labels);
+
+    const ctx = document.getElementById("scoreChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Performance %",
+                data: scores,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+
+</body>
+</html>
+<script>
+const topicData = {
+    computer: ["python", "html"],
+    science: ["physics"],
+    gk: ["general"]
+};
+
+const subjectSelect = document.getElementById("subject-select");
+const topicSelect = document.getElementById("topic-select");
+
+subjectSelect.addEventListener("change", function() {
+
+    const selectedSubject = this.value;
+
+    // Reset topic dropdown
+    topicSelect.innerHTML = '<option value="">-- Select Topic --</option>';
+
+    if (topicData[selectedSubject]) {
+
+        topicData[selectedSubject].forEach(function(topic) {
+
+            const option = document.createElement("option");
+            option.value = topic;
+            option.textContent =
+                topic.charAt(0).toUpperCase() + topic.slice(1);
+
+            topicSelect.appendChild(option);
+        });
+    }
+});
+
+</script>
+
+<script>
+document.body.style.opacity = 0;
+window.onload = function() {
+    document.body.style.transition = "opacity 0.5s ease";
+    document.body.style.opacity = 1;
+};
+</script>
+
+<script>
+document.getElementById("subject-select").addEventListener("change", function () {
+    let subjectId = this.value;
+    let topicSelect = document.getElementById("topic-select");
+
+    topicSelect.innerHTML = `<option value="">Loading...</option>`;
+
+    if (subjectId === "") {
+        topicSelect.innerHTML = `<option value="">Select Topic</option>`;
+        return;
+    }
+
+    fetch(`/get_topics/${subjectId}`)
+        .then(response => response.json())
+        .then(data => {
+            topicSelect.innerHTML = `<option value="">Select Topic</option>`;
+
+            data.forEach(topic => {
+                topicSelect.innerHTML += `<option value="${topic.id}">${topic.name}</option>`;
+            });
+        });
+});
+</script>
+
+
+<script>
+document.getElementById("pdf_file").addEventListener("change", function () {
+    let fileName = this.files.length > 0 ? this.files[0].name : "No file selected";
+    document.getElementById("pdfFileName").innerText = fileName;
+});
+document.getElementById("pdf_file").addEventListener("change", function () {
+    const fileNameEl = document.getElementById("pdfFileName");
+    const dropBox = document.getElementById("pdfDropBox");
+
+    if (this.files.length > 0) {
+        const name = this.files[0].name;
+        const size = (this.files[0].size / 1024).toFixed(1);
+        fileNameEl.innerText = `✅ ${name} (${size} KB)`;
+        fileNameEl.classList.add("selected");
+        dropBox.style.borderColor = "rgba(0, 255, 170, 0.5)";
+        dropBox.style.background = "rgba(0, 255, 170, 0.05)";
+    } else {
+        fileNameEl.innerText = "No file selected";
+        fileNameEl.classList.remove("selected");
+        dropBox.style.borderColor = "rgba(255, 255, 255, 0.3)";
+        dropBox.style.background = "rgba(255, 255, 255, 0.05)";
+    }
+});
+
+</script>

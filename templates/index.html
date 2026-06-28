@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brainswap</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .hero {
+            height: 100vh;
+            background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            text-shadow: 0 0 25px #6c63ff;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+            background: #6c63ff;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            margin-right: 15px;
+             font-weight: 600;
+        }
+
+        .btn-outline {
+            border: 2px solid #6c63ff;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #6c63ff;
+        }
+
+        .features {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px auto;
+            width: 300px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111827;
+        }
+
+        .btn-primary,
+.btn-outline {
+    padding: 12px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;    min-width: 180px;   /* 👈 THIS FIXES THE SIZE */
+}
+
+/* PRIMARY BUTTON */
+.btn-primary {
+    background: #6c63ff;
+    color: white;
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(108, 99, 255, 0.6);
+}
+
+/* OUTLINE BUTTON */
+.btn-outline {
+    border: 2px solid #6c63ff;
+    color: #6c63ff;
+}
+
+.btn-outline:hover {
+    background: #6c63ff;
+    color: white;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(108, 99, 255, 0.6);
+}
+
+/* CLICK EFFECT */
+.btn-primary:active,
+.btn-outline:active {
+    transform: scale(0.95);
+}
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, #6c63ff, #4e73df, #6c63ff);
+    z-index: -1;
+    border-radius: 14px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Arrow animation */
+.arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover .arrow {
+    transform: translateX(6px);
+}
+
+/* Shine Effect */
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transform: skewX(-20deg);
+}
+
+/* Animate shine on hover */
+.btn-primary:hover::before {
+    animation: shine 0.8s forwards;
+}
+
+@keyframes shine {
+    100% {
+        left: 150%;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div>
+        <h1>🧠 Brainswap</h1>
+        <p>AI Powered Smart Study Platform</p>
+
+        <div class="hero-buttons">
+            <!-- <a href="/login" class="btn-primary"></a>
+            <a href="/register" class="btn-outline"></a>
+             -->
+
+            <a href="/login" class="btn-primary">
+    Get Started <span class="arrow">🚀</span>
+</a>
+
+
+<a href="/register" class="btn-primary">
+    Create Account <span class="arrow">→</span>
+</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Powerful AI Features</h2>
+
+    <div class="feature-card">
+        <h3>⚡ Instant MCQs</h3>
+        <p>Generate smart questions instantly.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🧠 Smart Flashcards</h3>
+        <p>AI generated revision cards.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Brainswap
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<div id="particles-js"></div>
+
+<script>
+tsParticles.load("particles-js", {
+  background: { color: "transparent" },
+  particles: {
+    number: { value: 60 },
+    color: { value: "#6c63ff" },
+    links: {
+      enable: true,
+      color: "#6c63ff",
+      opacity: 0.2
+    },
+    move: { enable: true, speed: 1 },
+    size: { value: 2 }
+  }
+});
+</script>
+</body>
+</html>

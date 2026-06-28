@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result - Brainswap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<style>
+    .explanation-box {
+    margin-top: 10px;
+    padding: 10px;
+    background: #186473;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+    padding: 8px;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, rgba(123, 92, 255, 0.35), rgba(0, 255, 255, 0.18));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0px 0px 18px rgba(123, 92, 255, 0.5);
+    backdrop-filter: blur(10px);
+}
+.logo-img:hover {
+    transform: scale(1.07);
+    transition: 0.3s;
+    box-shadow: 0px 0px 25px rgba(0, 255, 255, 0.5);
+}
+
+</style>
+
+
+<body>
+
+    <!-- NAVBAR -->
+     <nav class="navbar">
+
+     <div class="logo">
+    <img src="/static/images/logo.png" alt="Brainswap Logo" class="logo-img">
+    <span class="logo-text">Brainswap</span>
+</div>
+
+    <div class="nav-right">
+        <!-- <span class="username">{{ session["user"] }}</span>
+        <div class="avatar">
+            {{ session["user"][0] | upper }}
+        </div> -->
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+    <!-- RESULT CONTENT -->
+    <div class="quiz-container">
+        <div class="quiz-card">
+
+            <div class="score-section">
+    <h2>Your Score 🎉</h2>
+
+    <div class="score-circle">
+        {{ percentage }}%
+    </div>
+
+    <p class="score-text">
+        {{ score }} / {{ total }}
+    </p>
+
+    <p class="performance-message">
+        {{ message }}
+    </p>
+</div>
+
+<hr class="divider">
+
+
+
+            {% for r in results %}
+<div class="review-card {% if r.is_correct %}correct-card{% else %}wrong-card{% endif %}">
+
+    <p><strong>Question {{ r.question_no }}</strong></p>
+
+    <p>
+        Your Answer:
+        <span class="{% if r.is_correct %}correct-text{% else %}wrong-text{% endif %}">
+            {{ r.user_answer }}
+        </span>
+    </p>
+
+
+
+    {% if not r.is_correct %}
+        <p>
+            Correct Answer:
+            <span class="correct-text">
+                {{ r.correct_answer }}
+            </span>
+        </p>
+
+        <!-- 🔥 ADD THIS BUTTON -->
+        <button onclick="getExplanation(this)">Explain 🤖</button>
+
+        <!-- 🔥 ADD THIS BOX -->
+        <div class="explanation-box"></div>
+
+    {% else %}
+        <p class="correct-text">✔ Correct</p>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+
+
+            <a href="/dashboard" class="try-btn">
+    Try Another Quiz
+</a>
+
+<!-- AI
+{% for r in results %}
+<div class="result-card">
+    <p><strong>Q{{ r.question_no }}</strong></p>
+    <p>Your Answer: {{ r.user_answer }}</p>
+    <p>Correct Answer: {{ r.correct_answer }}</p>
+
+    <button onclick="getExplanation(this)">Explain 🤖</button>
+
+    <div class="explanation-box"></div>
+</div>
+{% endfor %} -->
+
+
+
+
+        </div>
+    </div>
+
+
+
+
+    <script>
+function getExplanation(btn) {
+    const card = btn.parentElement;
+
+    const question = card.querySelector("strong").innerText;
+    const correctAnswer = card.querySelector(".correct-text").innerText;
+
+    fetch("/explain", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `question=${encodeURIComponent(question)}&answer=${encodeURIComponent(correctAnswer)}`
+    })
+    .then(res => res.text())
+    .then(data => {
+        card.querySelector(".explanation-box").innerHTML = data;
+    });
+}
+</script>
+
+</body>
+</html>
+

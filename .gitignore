@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+.vscode/
+*.pyc
+*.db
+*.sqbpro
+.env
+.uploads

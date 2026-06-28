@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - Brainswap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+
+
+ <style>
+         
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #1a1a3c, #24243e);
+    background-attachment: fixed;   /* 🔥 THIS IS IMPORTANT */
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: white;
+    padding-top: 90px;
+}
+/* Floating AI particles */
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #6c63ff;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: floatAI 1s linear infinite;
+}
+
+@keyframes floatAI {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+.profile-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 0 40px rgba(108,99,255,0.4);
+    transition: 0.1s;
+}
+
+.profile-card:hover {
+    box-shadow: 0 0 60px rgba(108,99,255,0.7);
+}
+
+h2 {
+    text-shadow: 0 0 15px rgba(108,99,255,0.8);
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(78, 42, 42, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fbfbfc;
+    padding: 25px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(108,99,255,0.6);
+}
+
+.modal-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.confirm-btn {
+    background: red;
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: gray;
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.background-animation {
+    position: fixed;     /* 🔥 FIXED BACKGROUND */
+    inset: 0;
+    z-index: -1;         /* stays behind everything */
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #6c63ff;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: floatAI 8s linear infinite;
+}
+
+
+
+
+.change-pass-btn{
+    margin-top:15px;
+    padding:10px 18px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(135deg,#172162,#4d756f);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.change-pass-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(0,0,0,0.3);
+}
+
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.popup-content{
+    background:#1e1e3f;
+    padding:30px;
+    border-radius:12px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.close-btn{
+    float:right;
+    font-size:22px;
+    cursor:pointer;
+    color:white;
+}
+
+
+.alert-popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.alert-content{
+    background:#1e1e3f;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    width:300px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.alert-content p{
+    margin-bottom:15px;
+}
+
+.success{
+    color:#4caf50;
+    font-weight:bold;
+}
+
+.error{
+    color:#ff4b4b;
+    font-weight:bold;
+}
+
+.alert-content button{
+    padding:8px 18px;
+    border:none;
+    border-radius:8px;
+    background:#6c63ff;
+    color:white;
+    cursor:pointer;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+    padding: 8px;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, rgba(123, 92, 255, 0.35), rgba(0, 255, 255, 0.18));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0px 0px 18px rgba(123, 92, 255, 0.5);
+    backdrop-filter: blur(10px);
+}
+.logo-img:hover {
+    transform: scale(1.07);
+    transition: 0.3s;
+    box-shadow: 0px 0px 25px rgba(0, 255, 255, 0.5);
+}
+
+
+</style>
+
+
+
+<body>
+
+   
+
+
+<nav class="navbar">
+
+     <div class="logo">
+    <img src="/static/images/logo.png" alt="Brainswap Logo" class="logo-img">
+    <span class="logo-text">Brainswap</span>
+</div>
+
+    <div class="nav-profile">
+        <!-- <span>{{ session["user"] }}</span> -->
+        <a href="/dashboard" class="profile-btn">Dashboard</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav><br><br><br>
+
+
+<div class="quiz-container">
+    <div class="profile-card">
+
+        <h2>Your Progress 📊</h2>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3>Total Quizzes</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Average Score</h3>
+                <p>{{ average }}%</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Best Score</h3>
+                <p>{{ best }}%</p>
+            </div>
+        </div>
+ <br>
+
+ 
+
+<!-- <form action="{{ url_for('delete_history') }}" method="POST">
+    <button class="delete-btn">Delete History</button>
+</form> -->
+
+
+
+<br>
+
+<form id="deleteForm" action="{{ url_for('delete_history') }}" method="POST">
+    <button type="button" class="delete-btn" onclick="openModal()">
+        Delete All History
+    </button>
+</form>
+
+
+
+<!-- change password  -->
+ 
+    <button class="change-pass-btn" onclick="openPassPopup()">🔑 Change Password</button>
+
+    <div id="passPopup" class="popup">
+
+    <div class="popup-content">
+
+        <span class="close-btn" onclick="closePassPopup()">×</span>
+
+        <h3>Change Password</h3>
+
+        <form action="{{ url_for('change_password') }}" method="POST">
+    <input type="password" name="new_password" placeholder="New Password" required>
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+    <button type="submit">Change Password</button>
+</form>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<h3 style="margin-top:30px;">Quiz History</h3>
+        
+
+    
+        {% for q in quizzes %}
+            <div class="review-card">
+                <p><strong>{{ q.subject }}</strong> - {{ q.topic }}</p> 
+                
+                <br>
+                <p>
+                    Score:<br>{{ ((q["score"] / q["total"]) * 100) | round(2) }}%
+                </p>
+            </div>
+       
+        {% endfor %}
+
+    </div>
+</div>
+
+
+
+
+
+
+
+<div id="deleteModal" class="modal">
+    <div class="modal-content">
+        <h3>⚠️ Delete History?</h3>
+        <!-- <p>This action cannot be undone.</p> -->
+        <div class="modal-buttons">
+            <button class="confirm-btn" onclick="submitDelete()">Yes, Delete</button>
+            <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("deleteModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("deleteModal").style.display = "none";
+}
+
+function submitDelete() {
+    document.getElementById("deleteForm").submit();
+}
+</script>
+
+
+<script>
+for (let i = 0; i < 40; i++) {
+    let particle = document.createElement("div");
+    particle.classList.add("particle");
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDuration = (5 + Math.random() * 10) + "s";
+    particle.style.opacity = Math.random();
+    document.body.appendChild(particle);
+}
+</script>
+
+
+
+<!-- change password
+<form action="/change_password" method="POST">
+
+    <input type="password" name="new_password" placeholder="New Password" required>
+
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+    <button type="submit" class="update-btn">Update Password</button>
+
+</form> -->
+
+
+<!-- change password -->
+ <script>
+function openPassPopup(){
+    document.getElementById("passPopup").style.display = "flex";
+}
+
+function closePassPopup(){
+    document.getElementById("passPopup").style.display = "none";
+}
+</script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div id="alertPopup" class="alert-popup">
+    <div class="alert-content">
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+        <button type="button" onclick="closeAlert()">OK</button>
+    </div>
+</div>
+{% endif %}
+{% endwith %}
+
+
+<script>
+setTimeout(function(){
+    let popup = document.getElementById("alertPopup");
+    if (popup) {
+        popup.style.display = "none";
+    }
+},3000);
+</script>
+
+
+<script>
+function closeAlert() {
+    let popup = document.getElementById("alertPopup");
+    if (popup) {
+        popup.style.display = "none";
+    }
+}
+</script>
+
+
+
+
+</body>
+</html>

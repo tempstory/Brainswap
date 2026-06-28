@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Brainswap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+  <style>
+
+/* ========== GLOBAL BODY ========== */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #6C63FF, #3F3D56, #0f0c29, #24243e);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color: white;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ========== GRID OVERLAY ========== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(108,99,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,99,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -3;
+    pointer-events: none;
+}
+
+/* ========== PARTICLES BACKGROUND ========== */
+#particles-js {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+    pointer-events: none;   /* VERY IMPORTANT */
+}
+
+/* ========== FLOATING BLOBS ========== */
+.bg-animation {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;   /* prevents scroll blocking */
+}
+
+.bg-animation span {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(7, 152, 196, 0.6);
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: float 12s infinite ease-in-out alternate;
+}
+
+.bg-animation span:nth-child(1) { top: 10%; left: 10%; }
+.bg-animation span:nth-child(2) { bottom: 20%; right: 15%; animation-delay: 3s; }
+.bg-animation span:nth-child(3) { top: 50%; left: 60%; animation-delay: 6s; }
+
+@keyframes float {
+    from { transform: translateY(-40px); }
+    to { transform: translateY(40px); }
+}
+
+/* ========== MAIN CONTAINER ========== */
+.admin-container {
+    position: relative;
+    z-index: 10;
+    padding: 40px 0;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== CARDS ========== */
+.admin-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 30px auto;
+    width: 80%;
+    box-shadow: 0 0 40px rgba(108,99,255,0.2);
+    transition: 0.3s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 60px rgba(108,99,255,0.4);
+}
+
+/* ========== STATS ========== */
+.stats-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.stat-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    padding: 25px 40px;
+    border-radius: 20px;
+    text-align: center;
+    min-width: 200px;
+    box-shadow: 0 0 30px rgba(108,99,255,0.15);
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 50px rgba(108,99,255,0.4);
+}
+
+/* ========== PROFILE CARD ========== */
+.profile-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(25px);
+    width: 380px;
+    margin: 0 auto 60px auto;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(108,99,255,0.25);
+}
+
+/* ========== BUTTONS ========== */
+button {
+    background: linear-gradient(135deg, #6c63ff, #4b43d1);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(108,99,255,0.6);
+}
+
+.logout-btn {
+    background: #ff4d4d;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.admin-container {
+    margin-top: 90px;   /* space below fixed navbar */
+    padding: 40px 0;
+}
+
+
+/* ========== NAVBAR FIXED ========== */
+.navbar {
+  position: fixed;
+    top: 0;
+    padding: 15px 30px;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(15, 32, 39, 0.8);
+    backdrop-filter: blur(15px);
+    padding: 15px 30px;
+}
+
+.admin-container {
+    margin-top: 140px;   /* more breathing space */
+    padding-bottom: 60px;
+}
+
+</style>
+
+ <style>
+body {
+    background: #0f172a !important;
+}
+
+.admin-card {
+    background: #1e293b !important;
+    border-radius: 15px !important;
+}
+
+/* Fix top section spacing */
+.admin-container {
+    padding-top: 60px !important;
+    padding-bottom: 40px !important;
+    min-height: auto !important;
+}
+
+/* Tighten title spacing */
+.admin-container h1 {
+    margin-bottom: 30px !important;
+    font-size: 36px !important;
+}
+
+/* Improve card position */
+.admin-card {
+    margin-top: 0 !important;
+    padding: 40px !important;
+    border-radius: 20px !important;
+}
+
+/* Center content properly */
+.admin-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start !important;
+}
+
+
+body {
+    height: auto !important;
+    display: block !important;
+}
+
+/* ===============================
+   DELETE USER BUTTON STYLE
+=============================== */
+
+.btn btn-danger {
+    background: #ff4d4d;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s ease;
+}
+
+.btn btn-danger:hover {
+    background: #e60000;
+    transform: translateY(-2px);
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-buttons a,
+.action-buttons button {
+    height: 50px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ===== Buttons ===== */
+
+.btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Purple button */
+.btn-primary {
+    background: linear-gradient(135deg, #7b6cff, #5a54f5);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(123,108,255,0.4);
+}
+
+/* Delete button */
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* Small delete link style */
+.btn-delete-link {
+    color: #8b5cf6;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.btn-delete-link:hover {
+    color: #a78bfa;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+    padding: 8px;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, rgba(123, 92, 255, 0.35), rgba(0, 255, 255, 0.18));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0px 0px 18px rgba(123, 92, 255, 0.5);
+    backdrop-filter: blur(10px);
+}
+.logo-img:hover {
+    transform: scale(1.07);
+    transition: 0.3s;
+    box-shadow: 0px 0px 25px rgba(0, 255, 255, 0.5);
+}
+
+
+</style>
+
+
+</head>
+
+
+
+
+
+<body class="admin-page" >
+<div id="particles-js"></div>
+  
+<div class="bg-animation">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+    
+<nav class="navbar">
+     
+    
+    <div class="logo">
+    <img src="/static/images/logo.png" alt="Brainswap Logo" class="logo-img">
+    <span class="logo-text">Brainswap</span>
+</div>
+
+
+    <div class="nav-right">
+        <!-- <span class="username">{{ session["user"] }}</span> -->
+        <!-- <a href="/dashboard" class="logout-btn">Dashboard</a> -->
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+
+
+
+
+
+<div class="admin-container">
+  
+    <h1>🛠 Admin Control Panel</h1>
+
+     <div class="profile-card">
+    <div class="profile-avatar">
+        👤
+    </div>
+
+    <h2>{{ session['user'] }}</h2>
+    <p class="role">Administrator</p>
+
+    <div class="profile-actions"><br>
+       <button onclick="openPasswordModal(3, 'admin')">Change Password </button>  <br> <br>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+
+
+    <!-- USERS SECTION -->
+     <div class="stats-container">
+    <div class="stat-card">
+        <h3>Total Users</h3>
+        <p>{{ users|length }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Subjects</h3>
+        <p>{{ subjects|length }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Topics</h3>
+        <p>{{ topics|length }}</p>
+    </div>
+</div>
+
+
+    <div class="admin-card">
+        <h2>👥 Users</h2>
+        <ul class="admin-list">
+            {% for user in users %}
+                <li class="list-item">
+    <span>{{ user[1] }} ({{ user[2] }})</span>
+
+
+
+    <div class="action-buttons">
+    <button onclick="openPasswordModal('{{ user[0] }}')">
+        Change Password
+    </button>
+
+
+    <!-- for delete users  -->
+
+<a href="/delete_user/{{ user[0] }}" class="btn btn-danger">Delete </a>
+
+</div>
+</li>
+
+
+            {% endfor %}
+        </ul>
+    </div>
+
+
+    
+
+
+   
+
+
+
+    <!-- SUBJECTS SECTION -->
+    <!-- SUBJECTS SECTION -->
+<!-- SUBJECTS SECTION -->
+<div class="admin-card">
+    <h2>📚 Subjects</h2>
+    <ul class="admin-list">
+        {% for subject in subjects %}
+        <li class="list-item">
+
+            <span>{{ subject[1] }}</span>
+
+            <div class="action-buttons">
+                <button class="edit-btn"
+                        onclick="editSubject('{{ subject[0] }}', '{{ subject[1] }}')">
+                    Edit
+                </button>
+
+                <a href="/delete_subject/{{ subject[0] }}"
+   class="action-btn delete-subject">
+   <i class="fa-solid fa-trash"></i> Delete
+</a>
+
+            </div>
+
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+    <!-- TOPICS SECTION -->
+    <!-- TOPICS SECTION -->
+<!-- TOPICS SECTION -->
+<div class="admin-card">
+    <h2>📚 All Topics</h2>
+    <ul class="admin-list">
+        {% for topic in topics %}
+        <li class="list-item">
+
+            <span>{{ topic[1] }}</span>
+
+            <div class="action-buttons">
+                <button class="edit-btn"
+                        onclick="editTopic('{{ topic[0] }}', '{{ topic[1] }}')">
+                    Edit
+                </button>
+
+
+<a href="/delete_topic/{{ topic[0] }}"
+   class="action-btn delete-topic">
+   <i class="fa-solid fa-trash"></i> Delete
+</a>
+            </div>
+
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+
+
+
+    <!-- ADD SUBJECT -->
+    <div class="admin-card">
+        <h2>➕ Add Subject</h2>
+        <form id="addSubjectForm" action="/add_subject" method="POST">
+    <input type="text" name="subject" placeholder="Subject Name" required>
+    <button type="submit">Add Subject</button>
+</form>
+    </div>
+    
+    
+
+    <!-- ADD TOPIC -->
+    <div class="admin-card">
+        <h2>➕ Add Topic</h2>
+       <form id="addTopicForm" action="/add_topic" method="POST">
+    <select name="subject_id" required>
+        <option value="">Select Subject</option>
+        {% for subject in subjects %}
+            <option value="{{ subject[0] }}">{{ subject[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="text" name="topic" placeholder="Topic Name" required>
+    <button type="submit">Add Topic</button>
+</form>
+    </div>
+
+</div>
+
+<!-- to change password          -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content">
+        <h3>Change Password</h3>
+
+        <form method="POST" action="/admin_change_password" onsubmit="return validatePassword()">
+            <input type="hidden" id="passwordUserId" name="user_id">
+            
+
+            <input type="password"
+                   id="newPassword"
+                   name="new_password"
+                   placeholder="Enter new password"
+                   required>
+
+            <input type="password"
+                   id="confirmPassword"
+                   name="confirm_password"
+                   placeholder="Confirm new password"
+                   required>
+
+            <p id="passwordError" style="color:red; display:none; font-size:14px;">
+                Passwords do not match!
+            </p>
+
+            <button type="submit">Update Password</button>
+            <button type="button" onclick="closePasswordModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<!--  -->
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<script>
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 40 },
+    size: { value: 3 },
+    color: { value: "#6C63FF" },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#6C63FF",
+      opacity: 0.3,
+      width: 1
+    },
+    move: { enable: true, speed: 0.1 }
+  },
+  interactivity: {
+    events: {
+      onhover: { enable: true, mode: "repulse" }
+    }
+  }
+});
+</script>
+
+
+</body>
+</html>
+
+<script>
+
+// Add Subject
+document.getElementById("addSubjectForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    Swal.fire({
+        title: "Add New Subject?",
+        text: "Are you sure you want to add this subject?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#6C63FF",
+        cancelButtonColor: "#ff4d4d",
+        confirmButtonText: "Yes, Add It!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            this.submit();
+        }
+    });
+});
+
+
+// Add Topic
+document.getElementById("addTopicForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    Swal.fire({
+        title: "Add New Topic?",
+        text: "Are you sure you want to add this topic?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#6C63FF",
+        cancelButtonColor: "#ff4d4d",
+        confirmButtonText: "Yes, Add It!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            this.submit();
+        }
+    });
+});
+
+
+// Delete Subject
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll(".delete-subject").forEach(button => {
+        button.addEventListener("click", function(e){
+            e.preventDefault();
+            let url = this.getAttribute("href");
+
+            Swal.fire({
+                title: "Delete Subject?",
+                text: "This will delete the subject and all its topics!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#ff4d4d",
+                cancelButtonColor: "#6C63FF",
+                confirmButtonText: "Yes, Delete!"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
+            });
+        });
+    });
+});
+
+
+
+
+
+
+// Delete Topic
+document.querySelectorAll(".delete-topic").forEach(button => {
+    button.addEventListener("click", function(e){
+        e.preventDefault();
+        let url = this.getAttribute("href");
+
+        Swal.fire({
+            title: "Delete Topic?",
+            text: "This action cannot be undone.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#ff4d4d",
+            cancelButtonColor: "#6C63FF",
+            confirmButtonText: "Yes, Delete!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+    });
+});
+
+
+function editSubject(id, name) {
+    document.getElementById("editModal").style.display = "flex";
+    document.getElementById("editInput").value = name;
+    document.getElementById("editId").value = id;
+    document.getElementById("editForm").action = "/edit_subject";
+    document.getElementById("editModalTitle").innerText = "Edit Subject";
+}
+
+function editTopic(id, name) {
+    document.getElementById("editModal").style.display = "flex";
+    document.getElementById("editInput").value = name;
+    document.getElementById("editId").value = id;
+    document.getElementById("editForm").action = "/edit_topic";
+    document.getElementById("editModalTitle").innerText = "Edit Topic";
+}
+
+function closeModal() {
+    document.getElementById("editModal").style.display = "none";
+}
+
+function openPasswordModal(userId, username) {
+    document.getElementById("passwordModal").style.display = "flex";
+    document.getElementById("passwordUserId").value = userId;
+}
+
+function closePasswordModal() {
+    document.getElementById("passwordModal").style.display = "none";
+}
+
+//  to change password
+
+function openPasswordModal(userId, username) {
+    document.getElementById("passwordModal").style.display = "flex";
+    document.getElementById("passwordUserId").value = userId;
+}
+
+function closePasswordModal() {
+    document.getElementById("passwordModal").style.display = "none";
+}
+
+function validatePassword() {
+    const pass = document.getElementById("newPassword").value;
+    const confirmPass = document.getElementById("confirmPassword").value;
+    const error = document.getElementById("passwordError");
+
+    if (pass !== confirmPass) {
+        error.style.display = "block";
+        return false;
+    }
+
+    error.style.display = "none";
+    return true;
+}
+
+
+
+
+// popu for edit 
+
+Swal.fire({
+    icon: category === "success" ? "success" : "error",
+    title: message,
+    confirmButtonColor: "#6C63FF"
+});
+
+
+if (category === "success") {
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.style.display = "none";
+    });
+}
+
+</script>
+
+
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3>Edit Name</h3>
+        <form id="editForm" method="POST">
+            <input type="text" id="editInput" name="new_name" required>
+            <input type="hidden" id="editId" name="id">
+            <button type="submit">Update</button>
+            <button type="button" onclick="closeModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const flash = document.getElementById("flash-data");
+
+    if (flash) {
+        const category = flash.dataset.category;
+        const message = flash.dataset.message;
+
+        Swal.fire({
+            icon: category === "success" ? "success" : "error",
+            title: message,
+            confirmButtonColor: "#6C63FF"
+        });
+    }
+});
+</script>
+
+
+<!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div id="flash-data"
+         data-category="{{ messages[0][0] }}"
+         data-message="{{ messages[0][1] }}">
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const flash = document.getElementById("flash-data");
+
+    if (flash) {
+        const category = flash.dataset.category;
+        const message = flash.dataset.message;
+
+        Swal.fire({
+            icon: category === "success" ? "success" : "error",
+            title: message,
+            confirmButtonColor: "#6C63FF"
+        });
+    }
+});
+</script>
+
+
+
+<script>
+function confirmDelete(url) {
+    Swal.fire({
+        title: "Are you sure?",
+        text: "This action cannot be undone!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#6C63FF",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    });
+}
+</script>
+
+
+
+
+<script>
+document.getElementById("editForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    Swal.fire({
+        title: "Update Name?",
+        text: "Are you sure you want to update this?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#6C63FF",
+        cancelButtonColor: "#ff4d4d",
+        confirmButtonText: "Yes, Update!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            this.submit();
+        }
+    });
+});
+/* ===============================
+   DELETE USER
+=============================== */
+document.querySelectorAll(".delete-user").forEach(button => {
+    button.addEventListener("click", function(e){
+        e.preventDefault();
+        let url = this.getAttribute("href");
+
+        Swal.fire({
+            title: "Delete User?",
+            text: "This user account will be permanently deleted.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#ff4d4d",
+            cancelButtonColor: "#6C63FF",
+            confirmButtonText: "Yes, Delete!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+    });
+});
+</script>
